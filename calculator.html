@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+    <div class="main">
+        <h1>Calculator</h1>
+
+        <div class="inputs_1">
+<input type="number" id="num1" placeholder="First Number"><br><br>
+<input type="number" id="num2"  placeholder="Second Number"><br><br>
+
+        </div>
+        
+        <div class="input_2"> 
+<button onclick="selectOperator('+')">+</button>
+<button onclick="selectOperator('-')">-</button>
+<button onclick="selectOperator('x')">x</button>
+<button onclick="selectOperator('÷')">÷</button>
+<button onclick="selectOperator('%')">%</button>
+<button onclick="selectOperator('^')">^</button>
+<button onclick="Clear()">Clear</button>
+<button onclick="calculate()">=</button>
+        </div>
+       <p id="results"></p> 
+    </div>
+    <script>
+        let selectedOperator = null;
+
+        function selectOperator(operator) {
+            selectedOperator = operator;
+        }
+
+        function calculate() {
+            let n1 = parseFloat(document.getElementById("num1").value);
+            let n2 = parseFloat(document.getElementById("num2").value);
+            let result;
+
+            if (isNaN(n1) || isNaN(n2)) {
+                alert("Please input a number");
+                return;
+            }
+
+            if (selectedOperator === null) {
+                alert("Please select an operator");
+                return;
+            }
+
+            if (selectedOperator === "+") {
+                result = n1 + n2;
+            } else if (selectedOperator === "-") {
+                result = n1 - n2;
+            } else if (selectedOperator === "x") {
+                result = n1 * n2;
+            } else if (selectedOperator === "÷") {
+                result = n1 / n2;
+            } else if (selectedOperator === "%") {
+                result = n1 % n2;
+            } else if (selectedOperator === "^") {
+                result = Math.pow(n1, n2);
+            }
+
+            document.getElementById("results").innerHTML = "result:" + " " + result;
+        }
+
+        function Clear() {
+            document.getElementById("num1").value = "";
+            document.getElementById("num2").value = "";
+            document.getElementById("results").innerHTML = "";
+            selectedOperator = null;
+        }
+    </script>
+</body>
+</html>
